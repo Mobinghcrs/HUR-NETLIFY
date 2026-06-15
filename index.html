@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرزندان هور | بنیاد فرهنگی آموزشی و خیریه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════════════════════ */
+:root {
+  --navy:       #0f172a;
+  --navy2:      #1e293b;
+  --navy3:      #334155;
+  --teal:       #1de9b6;
+  --teal2:      #00bcd4;
+  --pink:       #e91e8c;
+  --pink2:      #f06292;
+  --gold:       #f59e0b;
+  --white:      #ffffff;
+  --gray-bg:    #f8fafc;
+  --gray-light: #f1f5f9;
+  --text:       #1e293b;
+  --text-light: #64748b;
+  --radius:     16px;
+  --radius-sm:  10px;
+  --shadow:     0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.14);
+  --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  direction: rtl;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: 'Vazirmatn', sans-serif; cursor: pointer; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+section { padding: 80px 0; }
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════════
+   SECTION HEADER
+═══════════════════════════════════════════════ */
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-tag {
+  display: inline-block;
+  background: rgba(233,30,140,0.08);
+  color: var(--pink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.section-header h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.section-header p {
+  color: var(--text-light);
+  font-size: 0.92rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════ */
+#site-header {
+  position: fixed;
+  top: 0; right: 0; left: 0;
+  z-index: 1000;
+  background: var(--navy);
+  transition: box-shadow 0.3s;
+}
+#site-header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 20px;
+}
+.logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.logo-circle {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1de9b6, #00bcd4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.logo-texts { display: flex; flex-direction: column; }
+.logo-title { font-size: 1rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+.logo-sub { font-size: 0.65rem; color: rgba(255,255,255,0.45); }
+.main-nav { display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center; }
+.main-nav a {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+.main-nav a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn-login {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.85);
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-login:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+.btn-support {
+  background: linear-gradient(135deg, var(--pink), #c2185b);
+  border: none;
+  color: var(--white);
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(233,30,140,0.35);
+}
+.btn-support:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(233,30,140,0.5); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: rgba(255,255,255,0.8); border-radius: 2px; transition: var(--transition); }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; right: 0; left: 0;
+  background: var(--navy2);
+  padding: 20px 24px;
+  z-index: 999;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
+.mobile-menu a {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.9rem;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+.mobile-menu a:hover { background: rgba(255,255,255,0.06); color: var(--white); }
+.mobile-btns { display: flex; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+.mobile-btns .btn-login, .mobile-btns .btn-support { flex: 1; text-align: center; }
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  padding-top: 68px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(29,233,182,0.07), transparent),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(233,30,140,0.06), transparent);
+  pointer-events: none;
+}
+.hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(29,233,182,0.07);
+  pointer-events: none;
+}
+.hero-deco-1 { width: 600px; height: 600px; top: -200px; left: -150px; }
+.hero-deco-2 { width: 400px; height: 400px; bottom: -100px; right: -100px; border-color: rgba(233,30,140,0.06); }
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px;
+  align-items: center;
+  padding-top: 60px;
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(29,233,182,0.1);
+  border: 1px solid rgba(29,233,182,0.2);
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero-content h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+.hero-content h1 .teal { color: var(--teal); }
+.hero-content h1 .pink { color: var(--pink2); }
+.hero-content p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: var(--navy);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: var(--transition);
+  box-shadow: 0 6px 20px rgba(29,233,182,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(29,233,182,0.45); }
+.btn-secondary {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.85);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+.hero-visual { display: flex; flex-direction: column; gap: 14px; }
+.hero-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+.hero-card:hover { background: rgba(255,255,255,0.08); transform: translateX(-4px); }
+.hero-card-row { display: flex; align-items: center; gap: 14px; }
+.hero-card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.hero-card-text h5 { color: var(--white); font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+.hero-card-text p { color: rgba(255,255,255,0.45); font-size: 0.75rem; margin: 0; }
+
+/* ═══════════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════════ */
+.stats-bar {
+  background: var(--navy2);
+  padding: 40px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.stats-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.stat-item {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 8px; padding: 16px 8px;
+  border-radius: var(--radius-sm); transition: var(--transition);
+}
+.stat-item:hover { background: rgba(255,255,255,0.04); }
+.stat-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 4px;
+}
+.stat-number { font-size: 1.8rem; font-weight: 900; color: var(--white); line-height: 1; }
+.stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); font-weight: 500; }
+
+/* ═══════════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════════ */
+.projects-section { background: var(--gray-bg); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.project-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.project-thumb {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; position: relative;
+}
+.project-badge {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--white); color: var(--navy);
+  font-size: 0.7rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.project-body { padding: 22px; }
+.project-cat {
+  display: inline-block; font-size: 0.7rem; font-weight: 700;
+  color: var(--teal2); background: rgba(0,188,212,0.08);
+  padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
+}
+.project-body h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.5; }
+.project-body p { font-size: 0.8rem; color: var(--text-light); line-height: 1.7; margin-bottom: 16px; }
+.progress-wrap { margin-bottom: 16px; }
+.progress-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-light); margin-bottom: 6px; }
+.progress-header strong { color: var(--navy); font-weight: 700; }
+.progress-track { height: 7px; background: var(--gray-light); border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 10px; width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+.project-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 16px; border-top: 1px solid var(--gray-light);
+}
+.project-amount { font-size: 0.78rem; color: var(--text-light); }
+.project-amount strong { color: var(--navy); font-weight: 700; }
+.btn-donate {
+  background: linear-gradient(135deg, var(--pink), #c2185b);
+  color: var(--white); border: none;
+  padding: 8px 18px; border-radius: 8px;
+  font-size: 0.78rem; font-weight: 700; transition: var(--transition);
+}
+.btn-donate:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(233,30,140,0.35); }
+
+/* ═══════════════════════════════════════════════
+   CAMPAIGNS
+═══════════════════════════════════════════════ */
+.campaigns-section { background: var(--white); }
+.campaigns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.campaign-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+.campaign-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.campaign-header {
+  padding: 28px 24px; position: relative;
+  min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.campaign-emoji {
+  position: absolute; top: 20px; left: 20px;
+  font-size: 36px; opacity: 0.3;
+}
+.campaign-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.9);
+  font-size: 0.68rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; width: fit-content;
+}
+.campaign-header h3 { color: var(--white); font-size: 1rem; font-weight: 800; line-height: 1.4; }
+.campaign-body { background: var(--white); padding: 22px; }
+.campaign-body p { font-size: 0.8rem; color: var(--text-light); line-height: 1.7; margin-bottom: 18px; }
+.campaign-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.c-stat { text-align: center; background: var(--gray-bg); border-radius: 8px; padding: 10px 6px; }
+.c-stat-val { display: block; font-size: 1rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.c-stat-lbl { display: block; font-size: 0.65rem; color: var(--text-light); margin-top: 2px; }
+.btn-join {
+  width: 100%; color: var(--white); border: none;
+  padding: 11px; border-radius: 10px;
+  font-size: 0.85rem; font-weight: 700; transition: var(--transition);
+}
+.btn-join:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ═══════════════════════════════════════════════
+   INFO / ABOUT
+═══════════════════════════════════════════════ */
+.info-section { background: var(--gray-bg); }
+.info-grid { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: center; }
+.info-text h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; color: var(--navy); margin-bottom: 16px; line-height: 1.4; }
+.info-text p { color: var(--text-light); font-size: 0.88rem; line-height: 1.85; margin-bottom: 24px; }
+.info-list { list-style: none; margin-bottom: 28px; }
+.info-list li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.85rem; color: var(--text);
+  padding: 8px 0; border-bottom: 1px solid var(--gray-light);
+}
+.info-list li::before {
+  content: '✓';
+  width: 22px; height: 22px;
+  background: rgba(29,233,182,0.12); color: var(--teal2);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800; flex-shrink: 0;
+}
+.info-visual {
+  background: linear-gradient(135deg, var(--navy), var(--navy2));
+  border-radius: 24px; height: 360px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 100px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+}
+.info-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 70%, rgba(29,233,182,0.12), transparent);
+}
+
+/* ═══════════════════════════════════════════════
+   FINANCIAL TRANSPARENCY
+═══════════════════════════════════════════════ */
+.transparency-section { background: var(--white); }
+.transparency-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.donut-wrap svg { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.1)); }
+.donut-legend { width: 100%; }
+.legend-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--gray-light); font-size: 0.83rem;
+}
+.legend-item:last-child { border-bottom: none; }
+.legend-left { display: flex; align-items: center; gap: 10px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.legend-label { color: var(--text); }
+.legend-pct { font-weight: 700; color: var(--navy); }
+.transparency-text h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; color: var(--navy); margin-bottom: 16px; line-height: 1.4; }
+.transparency-text p { color: var(--text-light); font-size: 0.88rem; line-height: 1.85; margin-bottom: 24px; }
+.report-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.report-card {
+  background: var(--gray-bg); border-radius: var(--radius-sm);
+  padding: 18px; text-align: center; transition: var(--transition);
+}
+.report-card:hover { background: var(--gray-light); }
+.report-card .icon { font-size: 28px; margin-bottom: 8px; }
+.report-card h4 { font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.report-card p { font-size: 0.72rem; color: var(--text-light); }
+
+/* ═══════════════════════════════════════════════
+   SUPPORT METHODS
+═══════════════════════════════════════════════ */
+.support-section { background: var(--gray-bg); }
+.support-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.support-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 28px 20px; text-align: center;
+  box-shadow: var(--shadow); transition: var(--transition);
+  border-top: 3px solid transparent;
+}
+.support-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.support-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 16px;
+}
+.support-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.support-card p { font-size: 0.78rem; color: var(--text-light); line-height: 1.7; margin-bottom: 18px; }
+.btn-support-sm {
+  display: inline-block; padding: 9px 20px;
+  border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+  border: none; transition: var(--transition); color: var(--white);
+}
+.btn-support-sm:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ═══════════════════════════════════════════════
+   BOARD
+═══════════════════════════════════════════════ */
+.board-section { background: var(--white); }
+.board-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.board-card {
+  background: var(--gray-bg); border-radius: var(--radius);
+  padding: 28px 20px; text-align: center;
+  transition: var(--transition); border: 1px solid transparent;
+}
+.board-card:hover { border-color: rgba(29,233,182,0.2); transform: translateY(-4px); box-shadow: var(--shadow); }
+.board-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; margin: 0 auto 16px;
+  border: 3px solid var(--white);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+.board-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.board-role {
+  display: inline-block; font-size: 0.7rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 6px; margin-bottom: 12px;
+}
+.board-card p { font-size: 0.75rem; color: var(--text-light); line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════
+   VOLUNTEER BANNER
+═══════════════════════════════════════════════ */
+.volunteer-banner {
+  background: linear-gradient(135deg, var(--navy), var(--navy2));
+  padding: 70px 0;
+  position: relative;
+  overflow: hidden;
+}
+.volunteer-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 80% at 0% 50%, rgba(29,233,182,0.08), transparent),
+    radial-gradient(ellipse 40% 60% at 100% 50%, rgba(233,30,140,0.07), transparent);
+}
+.volunteer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; position: relative; z-index: 1;
+}
+.volunteer-text h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; color: var(--white); margin-bottom: 12px; line-height: 1.4; }
+.volunteer-text p { color: rgba(255,255,255,0.55); font-size: 0.9rem; max-width: 500px; }
+.btn-volunteer {
+  background: linear-gradient(135deg, var(--pink), #c2185b);
+  color: var(--white); border: none;
+  padding: 14px 32px; border-radius: 12px;
+  font-size: 0.9rem; font-weight: 700;
+  white-space: nowrap; transition: var(--transition);
+  box-shadow: 0 6px 20px rgba(233,30,140,0.35); flex-shrink: 0;
+}
+.btn-volunteer:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(233,30,140,0.5); }
+
+/* ═══════════════════════════════════════════════
+   NEWS
+═══════════════════════════════════════════════ */
+.news-section { background: var(--gray-bg); }
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.news-card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; transition: var(--transition);
+}
+.news-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.news-thumb {
+  height: 160px; display: flex; align-items: center;
+  justify-content: center; font-size: 52px; position: relative;
+}
+.news-body { padding: 20px; }
+.news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.news-cat {
+  font-size: 0.68rem; font-weight: 700; color: var(--teal2);
+  background: rgba(0,188,212,0.08); padding: 3px 10px; border-radius: 6px;
+}
+.news-date { font-size: 0.72rem; color: var(--text-light); margin-right: auto; }
+.news-body h3 { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.55; }
+.news-body p { font-size: 0.78rem; color: var(--text-light); line-height: 1.7; margin-bottom: 14px; }
+.news-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--gray-light); }
+.news-author { font-size: 0.72rem; color: var(--text-light); }
+.news-read {
+  font-size: 0.75rem; font-weight: 700; color: var(--teal2);
+  background: rgba(0,188,212,0.08); padding: 5px 12px;
+  border-radius: 6px; border: none; transition: var(--transition);
+}
+.news-read:hover { background: rgba(0,188,212,0.15); }
+
+/* ═══════════════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════════════ */
+.newsletter-section { background: var(--white); padding: 60px 0; }
+.newsletter-box {
+  background: linear-gradient(135deg, var(--navy), var(--navy2));
+  border-radius: 24px; padding: 52px 48px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.newsletter-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(29,233,182,0.07), transparent);
+}
+.newsletter-box h2 { font-size: 1.6rem; font-weight: 800; color: var(--white); margin-bottom: 10px; position: relative; }
+.newsletter-box p { color: rgba(255,255,255,0.5); font-size: 0.88rem; margin-bottom: 28px; position: relative; }
+.newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; position: relative; }
+.newsletter-form input {
+  flex: 1; padding: 13px 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 10px; color: var(--white);
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.85rem; outline: none; transition: var(--transition);
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+.newsletter-form input:focus { border-color: rgba(29,233,182,0.4); background: rgba(255,255,255,0.1); }
+.newsletter-form button {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: var(--navy); border: none;
+  padding: 13px 24px; border-radius: 10px;
+  font-size: 0.85rem; font-weight: 800;
+  white-space: nowrap; transition: var(--transition);
+}
+.newsletter-form button:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(29,233,182,0.35); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+.site-footer {
+  background: var(--navy);
+  padding: 60px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand .logo { margin-bottom: 16px; }
+.footer-brand p { color: rgba(255,255,255,0.4); font-size: 0.8rem; line-height: 1.8; margin-bottom: 20px; }
+.social-links { display: flex; gap: 10px; }
+.social-links a {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.social-links a:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.footer-col h4 { color: var(--white); font-size: 0.85rem; font-weight: 700; margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: rgba(255,255,255,0.4); font-size: 0.8rem; transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--teal); padding-right: 4px; }
+.footer-contact li {
+  display: flex; align-items: flex-start; gap: 10px;
+  color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-bottom: 12px;
+}
+.footer-contact li span:first-child { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0; flex-wrap: wrap; gap: 14px;
+}
+.footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.75rem; }
+.footer-badges { display: flex; gap: 10px; }
+.badge {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.35);
+  font-size: 0.68rem; padding: 5px 12px; border-radius: 6px;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL TO TOP
+═══════════════════════════════════════════════ */
+#scrollTop {
+  position: fixed; bottom: 28px; left: 28px;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: var(--navy); border: none; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(29,233,182,0.35);
+  cursor: pointer; transition: var(--transition);opacity: 0; pointer-events: none; z-index: 900;
+}
+#scrollTop.show { opacity: 1; pointer-events: auto; }
+#scrollTop:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(29,233,182,0.5); }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .stats-inner { grid-template-columns: repeat(3, 1fr); }
+  .support-grid, .board-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .main-nav, .header-actions { display: none; }
+  .hamburger { display: flex; }
+  .hero .container { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .projects-grid, .campaigns-grid, .news-grid { grid-template-columns: repeat(2, 1fr); }
+  .info-grid, .transparency-inner { grid-template-columns: 1fr; }
+  .info-visual { height: 220px; }
+  .volunteer-inner { flex-direction: column; text-align: center; }
+  .report-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  section { padding: 56px 0; }
+  .projects-grid, .campaigns-grid, .news-grid,
+  .support-grid, .board-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-box { padding: 36px 24px; }
+  .report-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-circle">🌿</div>
+        <div class="logo-texts">
+          <span class="logo-title">فرزندان هور</span>
+          <span class="logo-sub">بنیاد فرهنگی آموزشی و خیریه</span>
+        </div>
+      </div>
+      <nav class="main-nav"><a href="#projects">پروژه‌ها</a>
+        <a href="#campaigns">کمپین‌ها</a>
+        <a href="#about">درباره ما</a>
+        <a href="#transparency">شفافیت</a>
+        <a href="#board">هیئت امنا</a>
+        <a href="#news">اخبار</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-login">ورود</button>
+        <button class="btn-support">حمایت کنید</button>
+      </div><div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div><div class="mobile-menu" id="mobileMenu">
+    <a href="#projects">پروژه‌ها</a>
+    <a href="#campaigns">کمپین‌ها</a>
+    <a href="#about">درباره ما</a>
+    <a href="#transparency">شفافیت</a>
+    <a href="#board">هیئت امنا</a>
+    <a href="#news">اخبار</a>
+    <div class="mobile-btns">
+      <button class="btn-login">ورود</button>
+      <button class="btn-support">حمایت کنید</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="container">
+    <div class="hero-content fade-in">
+      <div class="hero-tag">🌿 بنیاد خیریه فرزندان هور</div>
+      <h1>
+        آینده‌ای روشن‌تر<br>
+        برای <span class="teal">کودکان هور</span><br>
+        می‌سازیم <em class="pink">با هم</em>
+      </h1>
+      <p>از سال ۱۳۹۵ در کنار کودکان و خانواده‌های نیازمند منطقه هورالعظیم هستیم. آموزش، بهداشت و فرصت برابر حق همه کودکان است.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">حمایت مالی کنید</button>
+        <button class="btn-secondary">آشنایی با پروژه‌ها</button>
+      </div>
+    </div><div class="hero-visual fade-in">
+      <div class="hero-card">
+        <div class="hero-card-row">
+          <div class="hero-card-icon" style="background:rgba(29,233,182,0.12)">📚</div>
+          <div class="hero-card-text">
+            <h5>۱۲۰۰ دانش‌آموز</h5>
+            <p>تحت پوشش آموزشی</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-row">
+          <div class="hero-card-icon" style="background:rgba(233,30,140,0.12)">🏥</div>
+          <div class="hero-card-text">
+            <h5>۸۵۰ خانواده</h5>
+            <p>دریافت‌کننده خدمات بهداشتی</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-row">
+          <div class="hero-card-icon" style="background:rgba(245,158,11,0.12)">🏗️</div>
+          <div class="hero-card-text">
+            <h5>۳۲ پروژه فعال</h5>
+            <p>در حال اجرا در منطقه</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS BAR ═══════════ -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item fade-in">
+        <div class="stat-icon" style="background:rgba(29,233,182,0.1)">📚</div>
+        <div class="stat-number" data-target="1200">۰</div>
+        <div class="stat-label">دانش‌آموز تحت پوشش</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-icon" style="background:rgba(233,30,140,0.1)">👨‍👩‍👧</div>
+        <div class="stat-number" data-target="850">۰</div>
+        <div class="stat-label">خانواده مستفید</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-icon" style="background:rgba(245,158,11,0.1)">🏗️</div>
+        <div class="stat-number" data-target="32">۰</div>
+        <div class="stat-label">پروژه فعال</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-icon" style="background:rgba(0,188,212,0.1)">🤝</div>
+        <div class="stat-number" data-target="850">۰</div>
+        <div class="stat-label">داوطلب فعال</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-icon" style="background:rgba(139,92,246,0.1)">🏆</div>
+        <div class="stat-number" data-target="9">۰</div>
+        <div class="stat-label">سال فعالیت</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section class="projects-section" id="projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">پروژه‌های جاری</span>
+      <h2>پروژه‌هایی که زندگی می‌سازند</h2>
+      <p>هر پروژه یک گام به سوی آینده‌ای بهتر برای کودکان و خانواده‌های منطقه هورالعظیم</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#e0f7fa,#b2ebf2)">
+          📚
+          <span class="project-badge">فعال</span>
+        </div>
+        <div class="project-body">
+          <span class="project-cat">آموزش</span>
+          <h3>کتابخانه روستای چوئبده</h3>
+          <p>احداث و تجهیز کتابخانه عمومی برای ۳۰۰ دانش‌آموز روستای چوئبده در شهرستان هویزه</p>
+          <div class="progress-wrap">
+            <div class="progress-header">
+              <span>پیشرفت پروژه</span>
+              <strong>۷۸٪</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-width="78" style="background:linear-gradient(90deg,#1de9b6,#00bcd4)"></div>
+            </div>
+          </div><div class="project-footer">
+            <div class="project-amount">جمع‌آوری شده: <strong>۷۸ میلیون</strong></div>
+            <button class="btn-donate">کمک کنید</button>
+          </div>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+          🏥
+          <span class="project-badge">فعال</span>
+        </div>
+        <div class="project-body">
+          <span class="project-cat">بهداشت</span>
+          <h3>تجهیز درمانگاه روستایی هویزه</h3>
+          <p>تأمین تجهیزات پزشکی و دارویی برای درمانگاه روستایی هویزه جهت خدمت به ۵۰۰ خانواده</p>
+          <div class="progress-wrap">
+            <div class="progress-header">
+              <span>پیشرفت پروژه</span>
+              <strong>۵۵٪</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-width="55" style="background:linear-gradient(90deg,#e91e8c,#f06292)"></div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-amount">جمع‌آوری شده: <strong>۵۵ میلیون</strong></div>
+            <button class="btn-donate">کمک کنید</button>
+          </div>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+          🌊
+          <span class="project-badge">فعال</span>
+        </div>
+        <div class="project-body">
+          <span class="project-cat">محیط زیست</span>
+          <h3>احیای تالاب هورالعظیم</h3>
+          <p>اجرای طرح‌های احیا و حفاظت از تالاب هورالعظیم با مشارکت جوامع محلی و سازمان‌های زیست‌محیطی</p>
+          <div class="progress-wrap">
+            <div class="progress-header">
+              <span>پیشرفت پروژه</span>
+              <strong>۳۲٪</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-width="32" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-amount">جمع‌آوری شده: <strong>۳۲ میلیون</strong></div>
+            <button class="btn-donate">کمک کنید</button>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ═══════════ CAMPAIGNS ═══════════ -->
+<section class="campaigns-section" id="campaigns">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">کمپین‌های فعال</span>
+      <h2>در کمپین‌های ما شریک شوید</h2>
+      <p>با پیوستن به کمپین‌های ما، مستقیماً در بهبود زندگی مردم منطقه سهیم شوید</p>
+    </div>
+    <div class="campaigns-grid">
+      <div class="campaign-card fade-in">
+        <div class="campaign-header" style="background:linear-gradient(135deg,#0f172a,#1e3a5f)">
+          <span class="campaign-emoji">📖</span>
+          <span class="campaign-tag">آموزش</span><h3>هر کتاب یک پنجره به دنیا</h3>
+        </div>
+        <div class="campaign-body">
+          <p>تأمین کتاب و لوازم تحریر برای دانش‌آموزان محروم منطقه هورالعظیم در سال تحصیلی جدید</p>
+          <div class="campaign-stats">
+            <div class="c-stat"><span class="c-stat-val">۱۲۰۰</span><span class="c-stat-lbl">حامی</span></div>
+            <div class="c-stat"><span class="c-stat-val">۴۵</span><span class="c-stat-lbl">روز مانده</span></div>
+            <div class="c-stat"><span class="c-stat-val">۸۵٪</span><span class="c-stat-lbl">تأمین شده</span></div>
+          </div>
+          <button class="btn-join" style="background:linear-gradient(135deg,#1de9b6,#00bcd4)">پیوستن به کمپین</button>
+        </div>
+      </div>
+      <div class="campaign-card fade-in">
+        <div class="campaign-header" style="background:linear-gradient(135deg,#0d3b2e,#1a5c45)">
+          <span class="campaign-emoji">🌊</span>
+          <span class="campaign-tag">محیط زیست</span>
+          <h3>هور را نفس بده</h3>
+        </div>
+        <div class="campaign-body">
+          <p>کمپین احیای تالاب هورالعظیم با هدف بازگرداندن حیات به این اکوسیستم ارزشمند ایران</p>
+          <div class="campaign-stats">
+            <div class="c-stat"><span class="c-stat-val">۳۴۰۰</span><span class="c-stat-lbl">حامی</span></div>
+            <div class="c-stat"><span class="c-stat-val">۱۲</span><span class="c-stat-lbl">روز مانده</span></div>
+            <div class="c-stat"><span class="c-stat-val">۹۲٪</span><span class="c-stat-lbl">تأمین شده</span></div>
+          </div>
+          <button class="btn-join" style="background:linear-gradient(135deg,#f59e0b,#d97706)">پیوستن به کمپین</button>
+        </div>
+      </div>
+      <div class="campaign-card fade-in">
+        <div class="campaign-header" style="background:linear-gradient(135deg,#3b0f2e,#6b1a4a)">
+          <span class="campaign-emoji">💊</span>
+          <span class="campaign-tag">بهداشت</span>
+          <h3>سلامت برای همه</h3>
+        </div>
+        <div class="campaign-body">
+          <p>تأمین دارو و خدمات بهداشتی رایگان برای ۸۵۰ خانواده محروم در روستاهای اطراف هور</p>
+          <div class="campaign-stats">
+            <div class="c-stat"><span class="c-stat-val">۸۵۰</span><span class="c-stat-lbl">حامی</span></div>
+            <div class="c-stat"><span class="c-stat-val">۶۰</span><span class="c-stat-lbl">روز مانده</span></div>
+            <div class="c-stat"><span class="c-stat-val">۶۰٪</span><span class="c-stat-lbl">تأمین شده</span></div>
+          </div>
+          <button class="btn-join" style="background:linear-gradient(135deg,#e91e8c,#c2185b)">پیوستن به کمپین</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="info-section" id="about">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-text fade-in">
+        <span class="section-tag">درباره ما</span>
+        <h2>از سال ۱۳۹۵ در کنار مردم هور</h2>
+        <p>بنیاد فرزندان هور با هدف توانمندسازی جوامع محلی منطقه هورالعظیم تأسیس شده است. ما بر این باوریم که آموزش، بهداشت و فرصت برابر حق همه کودکان است، صرف‌نظر از محل زندگی و شرایط اقتصادی آن‌ها.</p>
+        <ul class="info-list">
+          <li>آموزش رایگان برای بیش از ۱۲۰۰ دانش‌آموز</li>
+          <li>خدمات بهداشتی برای ۸۵۰ خانواده</li>
+          <li>اجرای ۳۲ پروژه عمرانی و فرهنگی</li>
+          <li>۸۵۰ داوطلب فعال در سراسر کشور</li>
+          <li>شفافیت کامل در گزارش‌دهی مالی</li>
+        </ul>
+        <button class="btn-primary">بیشتر بدانید</button>
+      </div>
+      <div class="info-visual fade-in">🌊</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TRANSPARENCY ═══════════ -->
+<section class="transparency-section" id="transparency">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">شفافیت مالی</span>
+      <h2>هر ریال کجا می‌رود؟</h2>
+      <p>ما به شفافیت کامل در مصرف منابع مالی متعهدیم</p>
+    </div>      <div class="donut-wrap">
+      <svg viewBox="0 0 200 200" width="200" height="200">
+        <!-- آموزش 45% -->
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#1de9b6" stroke-width="28"
+          stroke-dasharray="226 276" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+        <!-- بهداشت 30% -->
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#e91e8c" stroke-width="28"
+          stroke-dasharray="150 352" stroke-dashoffset="-226" transform="rotate(-90 100 100)"/>
+        <!-- عمران 15% -->
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#f59e0b" stroke-width="28"
+          stroke-dasharray="75 427" stroke-dashoffset="-376" transform="rotate(-90 100 100)"/>
+        <!-- اداری 10% -->
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#8b5cf6" stroke-width="28"
+          stroke-dasharray="50 452" stroke-dashoffset="-451" transform="rotate(-90 100 100)"/>
+        <text x="100" y="95" text-anchor="middle" fill="white" font-size="22" font-weight="800" font-family="Vazirmatn">۹۰٪</text>
+        <text x="100" y="115" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Vazirmatn">مستقیم به مردم</text>
+      </svg>
+      <div class="donut-legend">
+        <div class="legend-item">
+          <div class="legend-left"><span class="legend-dot" style="background:#1de9b6"></span><span class="legend-label">آموزش</span></div>
+          <span class="legend-pct">۴۵٪</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-left"><span class="legend-dot" style="background:#e91e8c"></span><span class="legend-label">بهداشت</span></div>
+          <span class="legend-pct">۳۰٪</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-left"><span class="legend-dot" style="background:#f59e0b"></span><span class="legend-label">عمران</span></div>
+          <span class="legend-pct">۱۵٪</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-left"><span class="legend-dot" style="background:#8b5cf6"></span><span class="legend-label">هزینه اداری</span></div>
+          <span class="legend-pct">۱۰٪</span>
+        </div>
+      </div>
+    </div>
+    <div class="transparency-text">
+      <h3>گزارش‌های مالی سالانه</h3>
+      <p>تمامی گزارش‌های مالی بنیاد توسط حسابرسان مستقل تأیید شده و به صورت عمومی منتشر می‌شود.</p>
+      <div class="report-cards">
+        <div class="report-card">
+          <span class="report-icon">📄</span>
+          <div><strong>گزارش ۱۴۰۴</strong><p>حسابرسی‌شده</p></div>
+          <button class="btn-dl">دانلود</button>
+        </div>
+        <div class="report-card">
+          <span class="report-icon">📄</span>
+          <div><strong>گزارش ۱۴۰۳</strong><p>حسابرسی‌شده</p></div>
+          <button class="btn-dl">دانلود</button>
+        </div>
+        <div class="report-card">
+          <span class="report-icon">📄</span>
+          <div><strong>گزارش ۱۴۰۲</strong><p>حسابرسی‌شده</p></div>
+          <button class="btn-dl">دانلود</button>
+        </div>
+        <div class="report-card">
+          <span class="report-icon">📄</span>
+          <div><strong>گزارش ۱۴۰۱</strong><p>حسابرسی‌شده</p></div>
+          <button class="btn-dl">دانلود</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ SUPPORT METHODS ═══════════ -->
+<section class="support-section">
+<div class="container">
+  <div class="section-header fade-in">
+    <span class="section-tag">روش‌های حمایت</span>
+    <h2>چطور می‌توانید کمک کنید؟</h2>
+  </div>
+  <div class="support-grid">
+    <div class="support-card fade-in">
+      <div class="support-icon" style="background:rgba(29,233,182,0.1);color:#1de9b6">💳</div>
+      <h3>کمک مالی آنلاین</h3>
+      <p>از طریق درگاه امن بانکی به پروژه‌های مورد علاقه‌تان کمک کنید</p>
+      <button class="btn-support-sm" style="background:linear-gradient(135deg,#1de9b6,#00bcd4);color:#0f172a">کمک مالی</button>
+    </div>
+    <div class="support-card fade-in">
+      <div class="support-icon" style="background:rgba(233,30,140,0.1);color:#e91e8c">🤝</div>
+      <h3>داوطلب شوید</h3>
+      <p>با وقت و مهارت‌تان در اجرای پروژه‌های میدانی شریک ما شوید</p>
+      <button class="btn-support-sm" style="background:linear-gradient(135deg,#e91e8c,#c2185b);color:#fff">ثبت‌نام</button>
+    </div>
+    <div class="support-card fade-in">
+      <div class="support-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b">📢</div>
+      <h3>اطلاع‌رسانی کنید</h3>
+      <p>با اشتراک‌گذاری فعالیت‌های ما در شبکه‌های اجتماعی صدای ما باشید</p>
+      <button class="btn-support-sm" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff">اشتراک‌گذاری</button>
+    </div>
+    <div class="support-card fade-in">
+      <div class="support-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6">🎁</div>
+      <h3>اهدای کالا</h3>
+      <p>کتاب، لوازم تحریر، پوشاک و تجهیزات پزشکی مورد نیاز است</p>
+      <button class="btn-support-sm" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff">اطلاعات بیشتر</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ BOARD ═══════════ -->
+<section class="board-section" id="board">
+<div class="container">
+  <div class="section-header fade-in">
+    <span class="section-tag">هیئت امنا</span>
+    <h2>افرادی که به ما اعتماد کرده‌اند</h2>
+  </div>
+  <div class="board-grid">
+    <div class="board-card fade-in">
+      <div class="board-avatar" style="background:linear-gradient(135deg,#1de9b6,#00bcd4)">ع.م</div>
+      <h4>دکتر علی محمدی</h4>
+      <span class="board-role">رئیس هیئت امنا</span>
+    </div>
+    <div class="board-card fade-in">
+      <div class="board-avatar" style="background:linear-gradient(135deg,#e91e8c,#c2185b)">ف.ک</div>
+      <h4>مهندس فاطمه کریمی</h4>
+      <span class="board-role">نایب رئیس</span>
+    </div>
+    <div class="board-card fade-in">
+      <div class="board-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">ح.ر</div>
+      <h4>دکتر حسین رضایی</h4>
+      <span class="board-role">خزانه‌دار</span>
+    </div>
+    <div class="board-card fade-in">
+      <div class="board-avatar" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">ز.ا</div>
+      <h4>خانم زهرا احمدی</h4>
+      <span class="board-role">دبیر هیئت</span>
+    </div></div>
+</div>
+</section>
+
+<!-- ═══════════ VOLUNTEER BANNER ═══════════ -->
+<div class="volunteer-banner">
+<div class="container">
+  <div class="volunteer-inner">
+    <div class="volunteer-text">
+      <h2>داوطلب شوید و تفاوت ایجاد کنید</h2>
+      <p>با پیوستن به تیم داوطلبان ما، مستقیماً در بهبود زندگی کودکان هور سهیم شوید</p></div>
+    <button class="btn-volunteer">ثبت‌نام داوطلبی</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ NEWS ═══════════ -->
+<section class="news-section" id="news">
+<div class="container">
+  <div class="section-header fade-in">
+    <span class="section-tag">اخبار</span>
+    <h2>آخرین اخبار بنیاد</h2>
+  </div>
+  <div class="news-grid">
+    <div class="news-card fade-in">
+      <div class="news-thumb" style="background:linear-gradient(135deg,#e0f7fa,#b2ebf2)">🏫</div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-cat">آموزش</span>
+          <span class="news-date">۱۵ خرداد ۱۴۰۵</span>
+        </div>
+        <h3>افتتاح مدرسه جدید در روستای سوسنگرد</h3>
+        <p>با حضور مسئولان استانی و خیرین، مدرسه ۶ کلاسه روستای سوسنگرد افتتاح شد.</p>
+        <div class="news-footer">
+          <span class="news-author">تیم خبری بنیاد</span>
+          <button class="news-read">ادامه مطلب</button>
+        </div>
+      </div>
+    </div>
+    <div class="news-card fade-in">
+      <div class="news-thumb" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">💉</div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-cat">بهداشت</span>
+          <span class="news-date">۸ خرداد ۱۴۰۵</span>
+        </div>
+        <h3>اجرای طرح واکسیناسیون رایگان کودکان</h3>
+        <p>بیش از ۳۰۰ کودک زیر ۵ سال در روستاهای هدف واکسینه شدند.</p>
+        <div class="news-footer">
+          <span class="news-author">تیم بهداشت بنیاد</span>
+          <button class="news-read">ادامه مطلب</button>
+        </div>
+      </div>
+    </div>
+    <div class="news-card fade-in">
+      <div class="news-thumb" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">🌿</div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-cat">محیط زیست</span>
+          <span class="news-date">۱ خرداد ۱۴۰۵</span>
+        </div>
+        <h3>کارگاه آموزش محیط زیست برای نوجوانان</h3>
+        <p>۱۲۰ نوجوان در کارگاه آموزشی حفاظت از تالاب هورالعظیم شرکت کردند.</p>
+        <div class="news-footer">
+          <span class="news-author">تیم محیط زیست</span>
+          <button class="news-read">ادامه مطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ NEWSLETTER ═══════════ -->
+<section class="newsletter-section">
+<div class="container">
+  <div class="newsletter-box">
+    <h2>در جریان فعالیت‌های ما باشید</h2>
+    <p>با عضویت در خبرنامه، آخرین اخبار و گزارش‌های بنیاد را دریافت کنید</p>
+    <form class="newsletter-form" onsubmit="return false">
+      <input type="email" placeholder="آدرس ایمیل شما">
+      <button type="submit">عضویت</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-circle">🌿</div>
+        <div class="logo-texts">
+          <span class="logo-title">فرزندان هور</span>
+          <span class="logo-sub">بنیاد فرهنگی آموزشی و خیریه</span>
+        </div>
+      </div>
+      <p>از سال ۱۳۹۵ در خدمت کودکان و خانواده‌های نیازمند استان خوزستان هستیم.</p>
+      <div class="social-links">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>لینک‌های سریع</h4>
+      <ul>
+        <li><a href="#projects">پروژه‌ها</a></li>
+        <li><a href="#campaigns">کمپین‌ها</a></li>
+        <li><a href="#about">درباره ما</a></li>
+        <li><a href="#transparency">شفافیت مالی</a></li><li><a href="#board">هیئت امنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>خدمات</h4>
+      <ul>
+        <li><a href="#">آموزش رایگان</a></li>
+        <li><a href="#">خدمات بهداشتی</a></li>
+        <li><a href="#">پروژه‌های عمرانی</a></li>
+        <li><a href="#">داوطلبی</a></li>
+        <li><a href="#">کمک مالی</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تماس با ما</h4>
+      <ul class="footer-contact">
+        <li><span>📍</span><span>اهواز، خیابان سپه، پلاک ۱۲۴</span></li>
+        <li><span>📞</span><span>۰۶۱-۳۳۳۴۵۶۷۸</span></li>
+        <li><span>✉️</span><span>info@farzandanhour.ir</span></li>
+        <li><span>🕐</span><span>شنبه تا چهارشنبه، ۸ تا ۱۶</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ۱۴۰۵ بنیاد فرزندان هور — تمامی حقوق محفوظ است</p>
+    <div class="footer-badges">
+      <span class="badge">ثبت رسمی وزارت کشور</span>
+      <span class="badge">عضو شبکه خیر ایران</span>
+    </div>
+  </div>
+</div>
+</footer>
+
+<!-- ═══════════ SCROLL TO TOP ═══════════ -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+// Header scroll shadow
+window.addEventListener('scroll', () => {
+document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 40);
+document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// Mobile menu
+function toggleMenu() {
+document.getElementById('mobileMenu').classList.toggle('open');
+document.getElementById('hamburger').classList.toggle('active');
+}
+
+// Counter animation
+function animateCounter(el) {
+const target = +el.dataset.target;
+const duration = 1800;
+const step = target / (duration / 16);
+let current = 0;
+const timer = setInterval(() => {
+  current = Math.min(current + step, target);
+  el.textContent = Math.floor(current).toLocaleString('fa-IR');
+  if (current >= target) clearInterval(timer);
+}, 16);
+}
+
+// IntersectionObserver for fade-in, counters, progress bars
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  const el = entry.target;
+
+  // fade-in
+  if (el.classList.contains('fade-in')) el.classList.add('visible');
+
+  // counter
+  if (el.classList.contains('stat-number') && !el.dataset.animated) {
+    el.dataset.animated = '1';
+    animateCounter(el);
+  }
+
+  // progress bar
+  if (el.classList.contains('progress-fill') && !el.dataset.animated) {
+    el.dataset.animated = '1';
+    el.style.width = el.dataset.width + '%';
+  }
+
+  observer.unobserve(el);
+});
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in, .stat-number, .progress-fill')
+.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
